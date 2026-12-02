@@ -617,7 +617,7 @@
   
 
 - Category: development
-- Version: 26.1.059
+- Version: 26.2.027
 - Homepage: https://www.syntevo.com/smartgit
 - Code repository: https://www.syntevo.com/smartgit/download/
 
