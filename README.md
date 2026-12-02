@@ -445,7 +445,7 @@
   
 
 - Category: development
-- Version: 45.4.1
+- Version: 45.6.0
 - Homepage: https://www.electronjs.org/
 - Code repository:
 ## gn (Meta-build system)
