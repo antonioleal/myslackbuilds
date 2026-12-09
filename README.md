@@ -1638,7 +1638,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: libraries
-- Version: 3.0.17
+- Version: 3.0.18
 - Homepage: https://notcurses.com/
 - Code repository:
 ## atari_8bit_utils (utilities for atari 8bit machines/emulators)
