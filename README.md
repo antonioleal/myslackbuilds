@@ -994,7 +994,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: system
-- Version: 2.0.1
+- Version: 2.0.2
 - Homepage: https://github.com/antonioleal/myslackbuilds/tree/main/system/silk
 - Code repository: https://github.com/antonioleal/myslackbuilds/tree/main/system/silk
 ## google-chrome-the-latest (Google Chrome Updater Script)
