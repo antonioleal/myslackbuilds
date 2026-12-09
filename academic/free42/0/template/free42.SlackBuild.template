@@ -98,7 +98,7 @@ cp $CWD/free42.desktop $PKG/usr/share/applications
 (cd $PKG/usr/bin; ln -s free42dec free42)
 
 mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
-cp -a COPYING README \
+cp -a README \
   $PKG/usr/doc/$PRGNAM-$VERSION
 find $PKG/usr/doc/$PRGNAM-$VERSION -type f -exec chmod 644 {} \;
 cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
