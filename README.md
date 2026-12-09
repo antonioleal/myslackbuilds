@@ -986,11 +986,14 @@ Instead of github go to Ardour.org and press download to get the source code tar
 - Version: 1.1.19
 - Homepage: https://www.ventoy.net
 - Code repository:
-## silk (package management tools front end)
- Silk is a practical front end to various slackware package management
- tools, namely slackpkg, sbopkg, slapt-get and slapt-src.
- It implements the more common commands and simplifies the operation
- of multiple programs by unifying their syntax and execution.
+## silk (front end to the Slackware package managers)
+ Silk is a practical front end to the Slackware package managers
+ slackpkg, slapt-get, slapt-src and sbopkg. It checks for updates,
+ searches, installs, upgrades and removes packages and SlackBuilds
+ with all of them at once, from a graphical interface or from the
+ terminal. It also shows package details and dependencies, finds
+ missing libraries, merges .new configuration files and cleans caches.
+ Homepage: https://github.com/antonioleal/silk
   
 
 - Category: system
