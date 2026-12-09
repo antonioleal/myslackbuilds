@@ -1523,7 +1523,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: libraries
-- Version: 3.4.3
+- Version: 3.4.4
 - Homepage: https://github.com/linuxmint/xapp
 - Code repository: https://github.com/linuxmint/xapp
 ## MuseScore-Libraries (libraries required by MuseScore)
