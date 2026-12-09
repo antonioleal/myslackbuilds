@@ -26,7 +26,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=google-chrome
-VERSION=${VERSION:-158.0.8127.107}
+VERSION=${VERSION:-159.0.8154.58}
 RELEASE=stable		# stable, beta, or unstable
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
