@@ -935,7 +935,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: system
-- Version: 1.2.11
+- Version: 1.2.12
 - Homepage:  http://doublecmd.sourceforge.net
 - Code repository: http://doublecmd.sourceforge.net
 ## B-em (BBC Microcomputer Emulator)
