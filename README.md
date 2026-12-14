@@ -667,7 +667,7 @@
   
 
 - Category: development
-- Version: 1.5.27
+- Version: 1.5.30
 - Homepage: https://antigravity.google/
 - Code repository:
 ## zxbasic (basic compiler for ZXSpectrum)
