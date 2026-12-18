@@ -174,7 +174,7 @@
   
 
 - Category: office
-- Version: 2.8.6
+- Version: 2.8.7
 - Homepage: https://sigil-ebook.com/
 - Code repository:
 ## makc-wallpapers (A set of wallpapers by Mackenzie Criswell)
