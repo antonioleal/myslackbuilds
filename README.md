@@ -2040,7 +2040,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: academic
-- Version: 3.5.5c
+- Version: 3.5.6
 - Homepage: http://thomasokken.com/free42/index.html
 - Code repository:
 ## mathics (A free, light-weight alternative to Mathematica)
