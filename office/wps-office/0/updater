@@ -30,10 +30,18 @@ cd $SCRIPT_DIR
 ################################
 # check versions               #
 ################################
-NEWVERSION=`lynx -accept_all_cookies -dump https://www.wps.com/whatsnew/linux/ | grep "Update" | awk '{print $6}' | awk '{print substr($1,2,length($1)-2)}'`
-NX=`echo $NEWVERSION | awk -F"." '{print $NF}'`
-TARBALL="wps-office_${NEWVERSION}.XA_amd64.deb"
-URL="https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/linux/$NX/$TARBALL"
+# the newest release is the first "WPS Office ... for Linux (x.y.z.n) Update Log" heading
+NEWVERSION=`lynx -accept_all_cookies -dump https://www.wps.com/whatsnew/linux/ | grep -oE 'Linux \([0-9]+(\.[0-9]+)+\) Update' | head -n1 | grep -oE '[0-9]+(\.[0-9]+)+'`
+if [ -z "$NEWVERSION" ]
+then
+    echo -n "could not read the version from https://www.wps.com/whatsnew/linux/"
+    export RET0=""
+    return 2> /dev/null || exit 1
+fi
+# versioned URLs (linux/<build>/wps-office_<version>.XA_amd64.deb) return 403;
+# only the unversioned one, which always holds the latest release, works
+TARBALL="${PRGNAM}.deb"
+URL="https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/linux/$TARBALL"
 
 VERSION=`cat version`
 if [ "$VERSION" = "$NEWVERSION" ]
@@ -53,15 +61,28 @@ else
     ################################
     # download tarball             #
     ################################
+    rm -f ./$TARBALL
     wget $URL
     if [ ! -f ./$TARBALL ]
     then
         echo "File $TARBALL not found, aborting..."
         exit
     fi
-    # delete old tarball and place new one
-    rm -rf ../$TAG.deb 2> /dev/null
-    mv *.deb ..
+    # make sure the CDN already serves the version announced on the site
+    # deb Version looks like 12.1.2.29182.AK.preread.sw
+    CTL=`ar t ./$TARBALL | grep '^control\.tar'`
+    ar x ./$TARBALL $CTL
+    DEBVERSION=`tar xOf ./$CTL ./control | grep '^Version:' | awk '{print $2}'`
+    rm -f ./$CTL
+    if [ "$DEBVERSION" != "$NEWVERSION" ] && [ "${DEBVERSION#$NEWVERSION.}" = "$DEBVERSION" ]
+    then
+        echo "Site announces $NEWVERSION but $URL holds $DEBVERSION, aborting..."
+        rm -f ./$TARBALL
+        exit
+    fi
+    # delete old deb and place new one
+    rm -f ../$TARBALL
+    mv ./$TARBALL ..
 
     ################################
     # write templates              #
@@ -71,7 +92,6 @@ else
 
     sed -e "s/_version_/${NEWVERSION}/g" \
         -e "s/_md5_/$MD5/g" \
-        -e "s/_nx_/$NX/g" \
         $SCRIPT_DIR/template/${PRGNAM}.info.template > ../${PRGNAM}.info
 
     sed -e "s/_version_/${NEWVERSION}/g" \
