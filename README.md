@@ -582,7 +582,7 @@
   
 
 - Category: development
-- Version: 2.40.0
+- Version: 2.42.0
 - Homepage: https://antigravity.google/
 - Code repository:
 ## eisl (ISO ISLISP interpreter)
