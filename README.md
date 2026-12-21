@@ -726,7 +726,7 @@
   
 
 - Category: development
-- Version: 4.8.0
+- Version: 4.8.1
 - Homepage: https://qb64phoenix.com/
 - Code repository: https://github.com/QB64-Phoenix-Edition/QB64pe
 ## kForth-32 (32-bit Forth System for x86-GNU/Linux)
