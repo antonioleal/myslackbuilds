@@ -352,7 +352,7 @@
   
 
 - Category: development
-- Version: 20260407_82541e7
+- Version: 20261219_4d85935
 - Homepage: https://codeberg.org/pgimeno/JAForth
 - Code repository: https://codeberg.org/pgimeno/JAForth
 ## antigravity-ide (Google Antigravity IDE)
