@@ -66,7 +66,7 @@
   
 
 - Category: office
-- Version: 26.8.3.1
+- Version: 27.2.0.1
 - Homepage: https://github.com/LibreOffice/dictionaries/
 - Code repository:
 ## euro-office (office suite)
