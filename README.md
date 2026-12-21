@@ -2247,7 +2247,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: python
-- Version: 4.4.3
+- Version: 4.4.4
 - Homepage: https://nuitka.net
 - Code repository: https://github.com/Nuitka/Nuitka/tags
 ## python3-odfdo (OpenDocument Format library for Python)
