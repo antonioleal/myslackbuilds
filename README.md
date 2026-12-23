@@ -132,7 +132,7 @@
   
 
 - Category: office
-- Version: 2024_1238
+- Version: 2026_1509
 - Homepage: https://www.freeoffice.com/
 - Code repository:
 ## openoffice.org (a full-featured open-source office suite)
