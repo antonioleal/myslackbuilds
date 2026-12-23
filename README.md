@@ -1218,7 +1218,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: system
-- Version: 0.19
+- Version: 0.20
 - Homepage: https://tomscii.sig7.se/zutty/
 - Code repository:
 ## EightyOnePlus (Sinclair ZX80/ZX81/ZX Spectrum emulator)
