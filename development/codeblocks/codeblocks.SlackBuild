@@ -86,7 +86,7 @@ fi
 
 # Build against wxGTK3 (wxWidgets 3.0), not the default wx-config (3.2).
 # Override with WXCONFIG=... if needed.
-WXCONFIG=${WXCONFIG:-/usr/bin/wx-config-3.0}
+WXCONFIG=${WXCONFIG:-/usr/lib${LIBDIRSUFFIX}/wx/config/gtk3-unicode-3.0}
 if [ ! -x "$WXCONFIG" ]; then
   echo "ERROR: $WXCONFIG not found. Install wxGTK3 or set WXCONFIG." >&2
   exit 1
