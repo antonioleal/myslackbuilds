@@ -2392,7 +2392,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: desktop
-- Version: 1.5.1
+- Version: 1.5.2
 - Homepage: https://www.pling.com/p/1127892/
 - Code repository:https://github.com/wusel1007/clamav-gui
 ## xapp-symbolic-icons (XApp symbolic icons)
