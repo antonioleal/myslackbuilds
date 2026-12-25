@@ -2286,7 +2286,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: graphics
-- Version: 1.31
+- Version: 1.32
 - Homepage: https://renderdoc.org/
 - Code repository:
 ## kphotoalbum (a photo management application)
