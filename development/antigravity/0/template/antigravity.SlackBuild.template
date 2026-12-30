@@ -83,7 +83,7 @@ cp -avxu * $PKG/opt/$PRGNAM
 
 mkdir -p $PKG/usr/bin
 ( cd $PKG/usr/bin ; rm -rf antigravity )
-( cd $PKG/usr/bin ; ln -sf ../../opt/antigravity/antigravity antigravity )
+( cd $PKG/usr/bin ; ln -sf ../../opt/antigravity/antigravity-app antigravity )
 
 mkdir -p $PKG/usr/share/applications $PKG/usr/share/pixmaps
 cp $CWD/antigravity.png $PKG/usr/share/pixmaps/antigravity.png

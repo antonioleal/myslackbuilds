@@ -1837,7 +1837,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: development
-- Version: 2.42.0
+- Version: 2.43.1
 - Homepage: https://antigravity.google/
 - Code repository:
 ## smartgit (Desktop Git Client)
