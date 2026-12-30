@@ -1347,7 +1347,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: system
-- Version: 20260915_a76c365
+- Version: 20261229_22b4513
 - Homepage:  https://b-em.bbcmicro.com/
 - Code repository: https://github.com/stardot/b-em
 ## gksu (Gtk+ frontend to su and sudo)
