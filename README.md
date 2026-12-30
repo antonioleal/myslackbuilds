@@ -2188,7 +2188,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: development
-- Version: 45.8.2
+- Version: 45.8.3
 - Homepage: https://www.electronjs.org/
 - Code repository:
 ## qb64pe (Modern QuickBASIC compiler)
