@@ -1111,7 +1111,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: system
-- Version: 2.0
+- Version: 2.1
 - Homepage: https://depfinder.sourceforge.net/
 - Code repository: https://github.com/gapan/depfinder
 ## limine (Modern, advanced, portable, multiprotocol bootloader)
