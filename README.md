@@ -650,7 +650,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: python
-- Version: 4.4.4
+- Version: 4.5
 - Homepage: https://nuitka.net
 - Code repository: https://github.com/Nuitka/Nuitka/tags
 ## python3-icoextract (Icon Extraction Tool)
