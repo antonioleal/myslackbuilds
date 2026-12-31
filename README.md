@@ -1086,17 +1086,17 @@ Instead of github go to Ardour.org and press download to get the source code tar
 - Homepage: https://github.com/antonioleal/firefox-standard-the-latest
 - Code repository:
 ## EightyOnePlus (Sinclair ZX80/ZX81/ZX Spectrum emulator)
- EightyOne emulates the Sinclair ZX80, ZX81 and ZX Spectrum range,
+ EightyOne+ emulates the Sinclair ZX80, ZX81 and ZX Spectrum range,
  the Timex TS1000/TS1500/TS2068, Lambda 8300, TK85, ZX97 Lite,
  Jupiter Ace and others, with tapes, disks, microdrives, printers,
- sound and hi-res graphics interfaces.  This is EightyOne+, the
+ sound and hi-res graphics interfaces.  EightyOne+ is the
  native Linux port (wxWidgets/SDL3) of EightyOne 1.41 by Michael D
  Wynne, Charlie Robson and Paul Farrow.
  Homepage: https://github.com/antonioleal/EightyOnePlus
   
 
 - Category: system
-- Version: 1.41.000_9295ef1
+- Version: 1.41.000_20261231_e8b7cb9
 - Homepage: https://github.com/antonioleal/EightyOnePlus
 - Code repository:
 ## depfinder (finds dependencies of Slackware packages)
