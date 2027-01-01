@@ -1083,7 +1083,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: network
-- Version: 0.38
+- Version: 0.39
 - Homepage: https://newsraft.codeberg.page/
 - Code repository:
 ## firefox-standard-the-latest (Firefox Standard Updater Script)
