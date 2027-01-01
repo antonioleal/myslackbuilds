@@ -1096,7 +1096,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: system
-- Version: 1.41.000_20261231_e8b7cb9
+- Version: 1.41.000P_20261231_cba8a82
 - Homepage: https://github.com/antonioleal/EightyOnePlus
 - Code repository:
 ## depfinder (finds dependencies of Slackware packages)

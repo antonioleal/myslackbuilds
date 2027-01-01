@@ -37,7 +37,7 @@ COMMIT=`git ls-remote https://github.com/antonioleal/EightyOnePlus/ | head -1 | 
 NEWVERSION=${COMMIT:0:7}
 TARBALL=EightyOnePlus-$COMMIT.tar.gz
 URL="https://github.com/antonioleal/EightyOnePlus/archive/$COMMIT/$TARBALL"
-PREFIXVERSION="1.41.000"
+PREFIXVERSION="1.41.000P"
 
 VERSION=`cat version`
 if [ "$VERSION" = "$NEWVERSION" ]
