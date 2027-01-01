@@ -1,0 +1,2 @@
+- Homepage: https://www.zettlr.com
+- Code repository: https://github.com/Zettlr/Zettlr

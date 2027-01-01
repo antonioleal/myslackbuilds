@@ -1,0 +1,16 @@
+PRGNAM="Zettlr"
+VERSION="_version_"
+HOMEPAGE="https://www.zettlr.com/"
+DOWNLOAD="UNSUPPORTED"
+MD5SUM=""
+DOWNLOAD_x86_64="https://github.com/Zettlr/Zettlr/archive/v_version_/Zettlr-_version_.tar.gz \
+                 https://registry.npmjs.org/@yarnpkg/cli-dist/-/cli-dist-_yarn_.tgz \
+                 https://github.com/electron/electron/releases/download/v_electron_/electron-v_electron_-linux-x64.zip \
+                 https://www.electronjs.org/headers/v_electron_/node-v_electron_-headers.tar.gz"
+MD5SUM_x86_64="_md51_ \
+               _md52_ \
+               _md53_ \
+               _md54_"
+REQUIRES="nodejs22 pandoc-bin"
+MAINTAINER="Antonio Leal"
+EMAIL="antonioleal@yahoo.com"

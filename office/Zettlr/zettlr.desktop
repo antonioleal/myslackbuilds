@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Zettlr
+GenericName=Markdown Editor
+Comment=Your one-stop publication workbench
+Exec=zettlr %U
+Icon=zettlr
+Terminal=false
+StartupNotify=true
+StartupWMClass=zettlr
+Categories=Office;WordProcessor;
+MimeType=text/markdown;application/x-tex;application/json;application/yaml;

@@ -1,0 +1,121 @@
+#!/bin/bash
+
+# Slackware updater script for Zettlr
+
+# Copyright 2027 Antonio Leal, Porto Salvo, Oeiras, Portugal
+# All rights reserved.
+#
+# Redistribution and use of this script, with or without modification, is
+# permitted provided that the following conditions are met:
+#
+# 1. Redistributions of this script must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+#  THIS SOFTWARE IS PROVIDED BY THE AUTHOR "AS IS" AND ANY EXPRESS OR IMPLIED
+#  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+#  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO
+#  EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+#  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+#  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+#  OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+#  WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+#  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+#  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+# Zettlr pins its Electron and yarn versions, so these are read from the new
+# source tarball and their files are downloaded along with it.
+
+PRGNAM=Zettlr
+set -e
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
+cd $SCRIPT_DIR
+
+################################
+# check versions               #
+################################
+TAG=$(gh release view -R Zettlr/Zettlr --json tagName --jq '.tagName')
+NEWVERSION=${TAG:1}
+TARBALL1=Zettlr-${NEWVERSION}.tar.gz
+URL1="https://github.com/Zettlr/Zettlr/archive/${TAG}/${TARBALL1}"
+
+VERSION=`cat version`
+if [ "$VERSION" = "$NEWVERSION" ]
+then
+    echo -n "is at version $VERSION"
+    export RET0=""
+else
+    ################################
+    # check for testonly parameter #
+    ################################
+    if [ "$ARG0" = "TESTONLY" ]
+    then
+        echo -n "has a new version $NEWVERSION"
+        export RET0=$NEWVERSION
+        return
+    fi
+
+    WORK=$SCRIPT_DIR/work
+    rm -rf $WORK
+    mkdir -p $WORK
+
+    ################################
+    # download source tarball      #
+    ################################
+    wget -O $WORK/$TARBALL1 $URL1
+
+    ################################
+    # read the pinned versions     #
+    ################################
+    ELECTRONVERSION=$(tar xOf $WORK/$TARBALL1 Zettlr-$NEWVERSION/yarn.lock | \
+        sed -n 's/^  resolution: "electron@npm:\([0-9.]*\)"$/\1/p')
+    YARNVERSION=$(tar xOf $WORK/$TARBALL1 Zettlr-$NEWVERSION/package.json | \
+        sed -n 's/^ *"packageManager": "yarn@\([0-9.]*\)[+"].*/\1/p')
+    if [ -z "$ELECTRONVERSION" ] || [ -z "$YARNVERSION" ]
+    then
+        echo "Electron or yarn version not found in $TARBALL1, aborting..."
+        rm -rf $WORK
+        return 1 2>/dev/null || exit 1
+    fi
+
+    ################################
+    # download the other files     #
+    ################################
+    TARBALL2=cli-dist-${YARNVERSION}.tgz
+    TARBALL3=electron-v${ELECTRONVERSION}-linux-x64.zip
+    TARBALL4=node-v${ELECTRONVERSION}-headers.tar.gz
+    wget -O $WORK/$TARBALL2 https://registry.npmjs.org/@yarnpkg/cli-dist/-/$TARBALL2
+    wget -O $WORK/$TARBALL3 https://github.com/electron/electron/releases/download/v${ELECTRONVERSION}/$TARBALL3
+    wget -O $WORK/$TARBALL4 https://www.electronjs.org/headers/v${ELECTRONVERSION}/$TARBALL4
+
+    # delete old tarballs and place new ones
+    rm -rf ../*.tar.gz ../*.tgz ../*.zip 2> /dev/null
+    mv $WORK/* ..
+    rm -rf $WORK
+
+    ################################
+    # write templates              #
+    ################################
+    MD51=`md5sum ../$TARBALL1 | cut -d " " -f 1`
+    MD52=`md5sum ../$TARBALL2 | cut -d " " -f 1`
+    MD53=`md5sum ../$TARBALL3 | cut -d " " -f 1`
+    MD54=`md5sum ../$TARBALL4 | cut -d " " -f 1`
+
+    sed -e "s/_version_/${NEWVERSION}/g" \
+        -e "s/_electron_/${ELECTRONVERSION}/g" \
+        -e "s/_yarn_/${YARNVERSION}/g" \
+        -e "s/_md51_/$MD51/g" \
+        -e "s/_md52_/$MD52/g" \
+        -e "s/_md53_/$MD53/g" \
+        -e "s/_md54_/$MD54/g" \
+        $SCRIPT_DIR/template/${PRGNAM}.info.template > ../${PRGNAM}.info
+
+    sed -e "s/_version_/${NEWVERSION}/g" \
+        -e "s/_electron_/${ELECTRONVERSION}/g" \
+        -e "s/_yarn_/${YARNVERSION}/g" \
+        $SCRIPT_DIR/template/${PRGNAM}.SlackBuild.template > ../${PRGNAM}.SlackBuild
+
+    chmod 644 ../${PRGNAM}.SlackBuild
+    echo "$NEWVERSION" > version
+    echo -n "has a new version $NEWVERSION"
+    export RET0=$NEWVERSION
+fi

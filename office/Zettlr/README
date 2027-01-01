@@ -1,0 +1,22 @@
+Zettlr is a Markdown editor and publication workbench, with citation
+support, Zettelkasten features, full text search, and import and export
+through Pandoc and LaTeX.
+
+This SlackBuild compiles Zettlr from source. The "zettlr" package on
+SlackBuilds.org repackages the upstream Debian binary instead. Both
+install /usr/bin/zettlr, so remove one before installing the other.
+
+yarn, Electron and the Electron headers are listed in the .info file, in
+the versions pinned by upstream. Electron is prebuilt, not compiled.
+
+The build NEEDS NETWORK ACCESS for the npm packages. There are more than
+1400 of them, too many to list in the .info file. yarn downloads them
+and checks each one against the checksums in Zettlr's yarn.lock.
+
+The build needs about 2.5 GB in $TMP.
+
+Required dependencies (SBo):
+  nodejs22   - build only
+  pandoc-bin - import and export at run time ("pandoc" also works)
+
+PDF export through LaTeX needs texlive.
