@@ -306,6 +306,19 @@
 - Version: 2.04
 - Homepage: https://codeberg.org/1-1sam/ishmael
 - Code repository:
+## Zettlr (Markdown editor and publication workbench)
+ Zettlr is a Markdown editor for notes, articles and books. It has
+ citation support (Zotero, JabRef and others), Zettelkasten features,
+ full text search, snippets, and import and export through Pandoc
+ and LaTeX.
+ This package is built from source.
+ Homepage: https://www.zettlr.com/
+  
+
+- Category: office
+- Version: 4.11.1
+- Homepage: https://www.zettlr.com
+- Code repository: https://github.com/Zettlr/Zettlr
 ## onlyoffice-desktopeditors (office suite)
  ONLYOFFICE Desktop Editors is a free AGPL v3 licensed office suite
  that combines text, spreadsheet and presentation editors. It is fully
@@ -1096,7 +1109,7 @@ Instead of github go to Ardour.org and press download to get the source code tar
   
 
 - Category: system
-- Version: 1.41.000P_20261231_cba8a82
+- Version: 1.41.000P_20270101_d5e656a
 - Homepage: https://github.com/antonioleal/EightyOnePlus
 - Code repository:
 ## depfinder (finds dependencies of Slackware packages)
